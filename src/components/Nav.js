@@ -1,0 +1,43 @@
+import { Link } from "react-router-dom";
+import logo from "../assets/fes-logo.png";
+
+export default function Nav() {
+  return (
+    <nav className="nav">
+      <Link to="/" className="logo">
+        <img className="logo__img" src={logo} alt="" />
+        <div className="logo__title">
+          <span>Simplified</span> Flix
+        </div>
+      </Link>
+
+      <form className="search-form">
+        <div className="search-form__group">
+          <input
+            className="search-form__input"
+            type="text"
+            name="searchInput"
+            id="searchInput"
+            placeholder="Search movies..."
+            required
+          />
+          <button className="search-form__button" type="submit" aria-label="Search">
+            <svg
+              className="search-form__icon"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+          </button>
+        </div>
+      </form>
+    </nav>
+  );
+}
