@@ -1,7 +1,36 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import axios from "axios";
 import logo from "../assets/fes-logo.png";
 
-export default function Nav() {
+const API_KEY = process.env.REACT_APP_OMDB_API_KEY;
+
+export default function Nav({ setSearchData, setQuery }) {
+  const [searchInput, setSearchInput] = useState("");
+
+  async function fetchMovies(searchTerm) {
+    try {
+      const response = await axios.get(
+        `https://www.omdbapi.com/?s=${searchTerm}&apikey=${API_KEY}`
+      );
+      setSearchData(response.data.Search || []);
+      setQuery(searchTerm);
+    } catch (error) {
+      console.error(error);
+      setSearchData([]);
+    }
+  }
+
+  function handleSubmit(formData) {
+    const searchTerm = formData.get("searchInput");
+    setSearchInput(searchTerm);
+    fetchMovies(searchTerm);
+  }
+
+  useEffect(() => {
+    fetchMovies("Avengers");
+  }, []);
+
   return (
     <nav className="nav">
       <Link to="/" className="logo">
@@ -11,7 +40,7 @@ export default function Nav() {
         </div>
       </Link>
 
-      <form className="search-form">
+      <form className="search-form" action={handleSubmit}>
         <div className="search-form__group">
           <input
             className="search-form__input"
@@ -19,6 +48,7 @@ export default function Nav() {
             name="searchInput"
             id="searchInput"
             placeholder="Search movies..."
+            defaultValue={searchInput}
             required
           />
           <button className="search-form__button" type="submit" aria-label="Search">
