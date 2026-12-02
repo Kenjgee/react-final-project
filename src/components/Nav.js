@@ -5,19 +5,26 @@ import logo from "../assets/fes-logo.png";
 
 const API_KEY = process.env.REACT_APP_OMDB_API_KEY;
 
-export default function Nav({ setSearchData, setQuery }) {
+export default function Nav({ setSearchData, setQuery, setLoading }) {
   const [searchInput, setSearchInput] = useState("");
 
   async function fetchMovies(searchTerm) {
+    setLoading(true);
+
     try {
       const response = await axios.get(
         `https://www.omdbapi.com/?s=${searchTerm}&apikey=${API_KEY}`
       );
+
+      await new Promise((resolve) => setTimeout(resolve, 500));
+
       setSearchData(response.data.Search || []);
       setQuery(searchTerm);
     } catch (error) {
       console.error(error);
       setSearchData([]);
+    } finally {
+      setLoading(false);
     }
   }
 

@@ -3,7 +3,7 @@ import { useOutletContext } from "react-router-dom";
 import MovieCard from "./MovieCard";
 
 export default function Home() {
-  const { searchData, query } = useOutletContext();
+  const { searchData, query, loading } = useOutletContext();
   const [sortOption, setSortOption] = useState("default");
 
   function sortMovies(movies) {
@@ -51,9 +51,13 @@ export default function Home() {
       </div>
 
       <div className="movies-grid" id="moviesGrid">
-        {sortedMovies.map((movie) => (
-          <MovieCard key={movie.imdbID} movie={movie} />
-        ))}
+        {loading
+          ? Array(10)
+              .fill(0)
+              .map((_, index) => <MovieCard key={index} skeleton />)
+          : sortedMovies.map((movie) => (
+              <MovieCard key={movie.imdbID} movie={movie} />
+            ))}
       </div>
     </div>
   );

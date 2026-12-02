@@ -5,13 +5,18 @@ import Nav from "./Nav";
 export default function Layout() {
   const [searchData, setSearchData] = useState([]);
   const [query, setQuery] = useState("");
+  const [loading, setLoading] = useState(false);
 
   return (
     <>
-      <Nav setSearchData={setSearchData} setQuery={setQuery} />
-      <Outlet context={{ searchData, query }} />
+      <Nav
+        setSearchData={setSearchData}
+        setQuery={setQuery}
+        setLoading={setLoading}
+      />
+      <Outlet context={{ searchData, query, loading }} />
       <footer>
-        <p>Created by Simplified. Powered by OMDBapi.</p>
+        <p>© 2026 Simplified Flix — Ken Gaudioso, class project.</p>
       </footer>
     </>
   );

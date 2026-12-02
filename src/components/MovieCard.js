@@ -1,6 +1,16 @@
 import { Link } from "react-router-dom";
 
-export default function MovieCard({ movie }) {
+export default function MovieCard({ movie, skeleton }) {
+  if (skeleton) {
+    return (
+      <div className="movie-card movie-card--skeleton">
+        <div className="movie-card__img--skeleton"></div>
+        <div className="movie-card__title--skeleton"></div>
+        <div className="movie-card__year--skeleton"></div>
+      </div>
+    );
+  }
+
   const poster = movie.Poster === "N/A" ? "" : movie.Poster;
 
   return (
