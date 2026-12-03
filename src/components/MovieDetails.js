@@ -32,6 +32,7 @@ export default function MovieDetails() {
 
   useEffect(() => {
     fetchMovieDetails();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [imdbID]);
 
   if (loading) {

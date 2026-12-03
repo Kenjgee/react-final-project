@@ -13,8 +13,8 @@ export default function Nav({ setSearchData, setQuery, setLoading }) {
 
     try {
       const response = await axios.get(
-        `https://www.omdbapi.com/?s=${searchTerm}&apikey=${API_KEY}`
-      );      
+        `https://www.omdbapi.com/?s=${searchTerm}&apikey=${API_KEY}`,
+      );
 
       setSearchData(response.data.Search || []);
       setQuery(searchTerm);
@@ -34,6 +34,7 @@ export default function Nav({ setSearchData, setQuery, setLoading }) {
 
   useEffect(() => {
     fetchMovies("Avengers");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
@@ -56,7 +57,11 @@ export default function Nav({ setSearchData, setQuery, setLoading }) {
             defaultValue={searchInput}
             required
           />
-          <button className="search-form__button" type="submit" aria-label="Search">
+          <button
+            className="search-form__button"
+            type="submit"
+            aria-label="Search"
+          >
             <svg
               className="search-form__icon"
               xmlns="http://www.w3.org/2000/svg"
