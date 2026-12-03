@@ -14,9 +14,7 @@ export default function Nav({ setSearchData, setQuery, setLoading }) {
     try {
       const response = await axios.get(
         `https://www.omdbapi.com/?s=${searchTerm}&apikey=${API_KEY}`
-      );
-
-      await new Promise((resolve) => setTimeout(resolve, 500));
+      );      
 
       setSearchData(response.data.Search || []);
       setQuery(searchTerm);
